@@ -385,7 +385,7 @@ const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude
   'Amazonbot', 'cohere-ai', 'Diffbot', 'ImagesiftBot', 'Omgilibot', 'Timpibot'];
 const robots = `User-agent: *\nAllow: /\n\n` +
   AI_BOTS.map(b => `User-agent: ${b}\nDisallow: /accounting-theory-graphs/\n`).join('\n') +
-  `\nSitemap: ${SITE}sitemap.xml\nSitemap: ${SITE}accounting-theory-graphs/sitemap.xml\n`;
+  `\nSitemap: ${SITE}sitemap.xml\nSitemap: ${SITE}accounting-theory-graphs/sitemap.xml\nSitemap: ${SITE}claude-code-accounting/sitemap.xml\n`;
 writeFileSync(join(ROOT, 'robots.txt'), robots);
 writeFileSync(join(ROOT, 'feed.xml'), feedXml());
 

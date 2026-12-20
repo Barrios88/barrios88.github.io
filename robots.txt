@@ -63,3 +63,4 @@ Disallow: /accounting-theory-graphs/
 
 Sitemap: https://johnmbarrios.com/sitemap.xml
 Sitemap: https://johnmbarrios.com/accounting-theory-graphs/sitemap.xml
+Sitemap: https://johnmbarrios.com/claude-code-accounting/sitemap.xml
