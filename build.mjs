@@ -383,8 +383,17 @@ writeFileSync(join(ROOT, 'sitemap.xml'), sitemap);
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai',
   'Google-Extended', 'Applebot-Extended', 'CCBot', 'PerplexityBot', 'Perplexity-User', 'Bytespider', 'meta-externalagent',
   'Amazonbot', 'cohere-ai', 'Diffbot', 'ImagesiftBot', 'Omgilibot', 'Timpibot'];
-const robots = `User-agent: *\nAllow: /\n\n` +
-  AI_BOTS.map(b => `User-agent: ${b}\nDisallow: /accounting-theory-graphs/\n`).join('\n') +
+// The course is gated in the browser only, so crawlers are kept out of it here
+// (John, 2026-12-19). Search engines may index its public homepage, syllabus and
+// About page; AI crawlers get none of it. Fetchers that act for a person
+// (*-User) stay allowed so the Course Tutor skill can read course pages.
+const COURSE = '/claude-code-accounting/';
+const COURSE_PUBLIC = ['$', 'index.html', 'syllabus.html', 'about.html', 'site_libs/', 'assets/video/module1_poster.jpg'];
+const USER_FETCHERS = ['ChatGPT-User', 'Claude-User', 'Perplexity-User'];
+const robots = `User-agent: *\nAllow: /\nDisallow: ${COURSE}\n` +
+  COURSE_PUBLIC.map(p => `Allow: ${COURSE}${p}\n`).join('') + `\n` +
+  AI_BOTS.map(b => `User-agent: ${b}\nDisallow: /accounting-theory-graphs/\n` +
+    (USER_FETCHERS.includes(b) ? '' : `Disallow: ${COURSE}\n`)).join('\n') +
   `\nSitemap: ${SITE}sitemap.xml\nSitemap: ${SITE}accounting-theory-graphs/sitemap.xml\nSitemap: ${SITE}claude-code-accounting/sitemap.xml\n`;
 writeFileSync(join(ROOT, 'robots.txt'), robots);
 writeFileSync(join(ROOT, 'feed.xml'), feedXml());

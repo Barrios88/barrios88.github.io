@@ -1,65 +1,89 @@
 User-agent: *
 Allow: /
+Disallow: /claude-code-accounting/
+Allow: /claude-code-accounting/$
+Allow: /claude-code-accounting/index.html
+Allow: /claude-code-accounting/syllabus.html
+Allow: /claude-code-accounting/about.html
+Allow: /claude-code-accounting/site_libs/
+Allow: /claude-code-accounting/assets/video/module1_poster.jpg
 
 User-agent: GPTBot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: OAI-SearchBot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: ChatGPT-User
 Disallow: /accounting-theory-graphs/
 
 User-agent: ClaudeBot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Claude-User
 Disallow: /accounting-theory-graphs/
 
 User-agent: Claude-SearchBot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: anthropic-ai
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Google-Extended
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Applebot-Extended
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: CCBot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: PerplexityBot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Perplexity-User
 Disallow: /accounting-theory-graphs/
 
 User-agent: Bytespider
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: meta-externalagent
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Amazonbot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: cohere-ai
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Diffbot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: ImagesiftBot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Omgilibot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 User-agent: Timpibot
 Disallow: /accounting-theory-graphs/
+Disallow: /claude-code-accounting/
 
 Sitemap: https://johnmbarrios.com/sitemap.xml
 Sitemap: https://johnmbarrios.com/accounting-theory-graphs/sitemap.xml
