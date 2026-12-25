@@ -16,12 +16,14 @@ button{background:var(--accent);color:var(--bg);border-color:var(--accent);curso
 <form id="f"><h1>Private page</h1><p>Enter the password you were given.</p>
 <input id="pw" type="password" autocomplete="current-password" aria-label="Password" autofocus><button>Open</button><div class="e" id="e"></div></form>
 <script>
-const P={"salt": "oA53Qei1q4OfeL2l0xW8eg==", "iv": "nJuCzwacJWN/PH8o", "iter": 600000, "mode": "text", "ct": "qKsVb+ooEl5biWKgwtAyhCk6ppGn7+sRvIv6sVkq/bWEUbClBpoL3IggNt9TT/1INDa339kOBZC3xbPzAVYKP7VH3NIFKtWsbHaLe1SsmcdyqXkVGOfos3gJQdUyu94/juQSucUV+cwDOEcbagh9efG/pfo7ywlQdCJYDbtsYxr4Od7llk7XcAYu+AIWygUqY6y2Y7rpeiDA+mXy/6ce54EnD2wlR+GFn1HlPBp5P6UhKheqFd1x/k9wlI6Jvwy4BsDjbosu3K8eThsZdfH5ECOiJKq7xBIM1nsBjLGTV31GfrSW5UxvFQDdm4LAXGh32WghAVPHhDLm3nP2x944wQZgLxM79lXJH4Uh/+QW4eBEUOsJzpQAlXf5vUN5Anotx/PFLaHApfKchTWcZ3Y0p2hK0Q2AeoezkL46mqmXs1+Jt7G4rQYItQKo+hfTNwN76VpIPOblJQqtnUYxk6F4e+PozUslRRJCShOy9G5Fnty1Cv4Xoh2UHXNjh6XYDZGV36I3NjmDGIRfJuYmk1wO37QHQcjZt47MZNlBislEdRbJPFe4nbGartJ49S/TebJRFpWT3ZeJX0K29jT5/Vr0uScsu9z0JhXyQV+Rxo4OrqBY2teZbeNUkhvIJ5hsnbsXelIDqMEOsw875SzVTMkH1DeRfXGnuI32XUpJ6rHQfIhBaSJG3y7dEtp9p1d42d6aYKwXCGhPfxaI/zO+BQKhJygSxK4ypro/YkhJaBQ5/gLbrN3BKvJ/pduzpFtMGvhd+1+Nbt8/TNISF/5fQa9oUs1jDMumsJt4UIrZYARTlALjn0u53h4T+Gd5v+gBhr5Oz+wUd27L0UHePUqd9+laNvZrbYdF5REYeenODpoJ3cP0WeTB9HMolBR5I1yF1p4tX9CUKQYpHIvXvsk2ffIfuqdhzWLaEfOF5uquA/TmWrt7zgTPY1zc0Q8655Xmlx0y0kTgXO3Ir0Akhl7ah05luXF4df6y3RuEKea/qT+n5YYSbodoyGkAyYr/t9gXc3WNxL9t1HPjO8sYsriEdztSG0vopFEMEoOJZSnhuAIhw4fNj8QWiW6yNffKOkBf3JkNpInzTpjhfTg5nMwln79Slhe91cqHSPY619FMSGN6HOcTketQiEcHgbm1KmDz1Fw8Cyp63s9DQhXRYE9rQFcvV45TA8n0Q9jhA1gj"};
+const P={"salt": "oA53Qei1q4OfeL2l0xW8eg==", "iv": "nJuCzwacJWN/PH8o", "iter": 600000, "mode": "text", "z": 1, "ct": "+1V+BosIQDcjDL6Q6J97oES27qZpsiHc6MWgWSlG/+R917mnb5QK4uWGdrJeEhJo/Ku2HEAYA6oBYE3VhbyOeHygxEP0CvgBSlLtg/dCdq1EyEfi/yAoM5xUCPzh9mbgv7/l8ryoyt93TmdE8StyUBhuJHZFhwlmxPuTbeOpSOLQ1qXwd+65PSKDikXh3+noJKm6qe20iGRFQulW6O/b7GK64f81W9WA+A7ygb6W7XtSLwEFgO2zolM9Xqpgl4FiIg0Kn6l/a9ZrsHodbBXsfwEibsHJgEL73KywV4xXrcqTz6KxHpTxgDx35THfItMN27DvIx7CobvjajV2dnHzex0R54EbQOB7Mxb/oWkvwEWPfAUnxgo/0JMqztqt2ziDi/Ns9CyQvhzGD8YEtJtm0dHTe3Foh63Fk6J1ZUWn8/UnXaHFkAmyENNV3ZpRXdFPYCADs/hc9RYFVqyUAdUtEX+335m5Bl+VndKuWBBZIysP/fLbrQKRn0uy3pQL45HATxpREVkhpirJwH24Y4+c6gWJTsN6nO2XgWWvkm5KH0xoROmUYPIB5RLm5tzU8yjWdw2Lqp7CGSHZo+Pi1bFH5Q2dBXFBte4XfQ=="};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open_(pw){
   const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
   const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(P.salt),iterations:P.iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(P.iv)},key,b64(P.ct)));
+  let buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(P.iv)},key,b64(P.ct));
+  if(P.z)buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  const t=new TextDecoder().decode(buf);
   try{sessionStorage.setItem("coi_pw",pw)}catch(_){}
   if(P.mode==="text"){document.getElementById("f").remove();document.body.className="txt";const pre=document.createElement("pre");pre.textContent=t;document.body.appendChild(pre);return}
   document.open();document.write(t);document.close();
