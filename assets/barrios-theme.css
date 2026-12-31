@@ -68,12 +68,12 @@ a { color: var(--yale); text-decoration: none; }
 }
 .site-header .wrap {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 1.5rem; height: 60px; flex-wrap: wrap;
+  gap: 0.6rem 1.5rem; min-height: 60px; flex-wrap: wrap;
 }
 .wordmark { font-family: var(--serif); font-size: 1.18rem; font-weight: 600; }
 .wordmark a { color: #fff; }
 .wordmark a:hover { color: #c8dcf0; }
-.site-nav { display: flex; gap: 1.5rem; overflow-x: auto; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
 .site-nav a {
   font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.72);
   padding: 0.2rem 0; border-bottom: 2px solid transparent;
